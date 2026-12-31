@@ -37,3 +37,19 @@ Probno mjerenje, po jedna slučajna partija, isti potezi za sva tri zapisa.
 **Nije radilo:** s granicom od 2.000 pozicija pobjeđivao je samo oko 80% partija. Veća granica je pomogla, a i pravilo da u izgubljenoj poziciji protivniku ostavi najviše poteza.
 
 **Upotreba AI alata:** mogućnosti, mjerenja i kod pripremio je Claude.
+
+## 31.12.2026. u 12:55 - Prag K povećan na 2500
+
+**Šta nije radilo:** s K = 1000 AI na malim neparnim tablama često nije našao dobitni prvi potez. Te table na početku imaju više od 1000 legalnih poteza, pa AI nije računao, nego je igrao najveći od 10 slučajnih trouglova.
+
+| Dobitan prvi potez | K = 1000 | K = 2500 |
+|---|---|---|
+| 3x7 | 3/20 | 20/20 |
+| 4x5 | 2/20 | 20/20 |
+| 5x5 | 4/20 | 20/20 |
+
+**Razmatrano:** ostaviti 1000, 1500 (nije mjereno) ili povećati na 2500.
+
+**Izabrano:** 2500, jer se neparne table ocjenjuju, a brzina mi nije važna. Mana je što najduži potez traje oko 2,4 s umjesto 0,85 s. Table 5x6 i veće i dalje počinju s više od 2500 poteza, pa tamo prvi potez nije izračunat.
+
+**Upotreba AI alata:** Claude je našao slabost, izmjerio obje vrijednosti i naveo prednosti i mane, izbor je moj.

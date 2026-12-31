@@ -62,12 +62,13 @@ class GranicaDostignuta(Exception):
 
 
 class AIIgrac:
-    def __init__(self, seed=0, K=1000, granica=100_000,
-                 odsijecanje=True, max_dubina=None):
+    def __init__(self, seed=0, K=2500, granica=100_000,
+                 odsijecanje=True, pamcenje=True, max_dubina=None):
         self.rng = random.Random(seed)
         self.K = K
         self.granica = granica
         self.odsijecanje = odsijecanje
+        self.pamcenje = pamcenje
         self.max_dubina = max_dubina
 
     def potez(self, pozicija):
@@ -134,6 +135,6 @@ class AIIgrac:
             alfa = max(alfa, v)
             if alfa >= beta and self.odsijecanje:
                 break   # protivnik ovu granu nece dozvoliti
-        if najbolja in (1, -1):
+        if najbolja in (1, -1) and self.pamcenje:
             self.rijesene[legalni] = najbolja
         return najbolja
