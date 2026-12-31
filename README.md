@@ -50,5 +50,7 @@ Rezultati se upisuju u folder `rezultati`. Svaka partija ima svoj seed, pa ponov
 | `aplikacija.py` | grafička aplikacija |
 | `eksperimenti.py` | tri eksperimenta |
 | `testovi.py` | testovi pravila |
+| `rezultati/` | rezultati eksperimenata u CSV datotekama |
+| `Seminarski_rad.docx` | seminarski rad |
 | `DNEVNIK.md` | dnevnik odluka |
 | `IZJAVA_AI.md` | izjava o upotrebi AI alata |
