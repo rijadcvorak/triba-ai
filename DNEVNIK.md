@@ -53,3 +53,17 @@ Probno mjerenje, po jedna slučajna partija, isti potezi za sva tri zapisa.
 **Izabrano:** 2500, jer se neparne table ocjenjuju, a brzina mi nije važna. Mana je što najduži potez traje oko 2,4 s umjesto 0,85 s. Table 5x6 i veće i dalje počinju s više od 2500 poteza, pa tamo prvi potez nije izračunat.
 
 **Upotreba AI alata:** Claude je našao slabost, izmjerio obje vrijednosti i naveo prednosti i mane, izbor je moj.
+
+## 31.12.2026. u 14:04 - Greška u alfa-beta pretrazi
+
+**Šta nije radilo:** poslije prvog pokretanja eksperimenata, u jednoj izgubljenoj partiji na 20x20 (seed 601) AI je ranije tvrdio da ima siguran dobitak. To kod ispravne pretrage nije moguće.
+
+**Uzrok:** početne granice bile su -2 i 2, a vrijednosti su uvijek između -1 i 1. Zato se pretraga nije zaustavljala kad nađe siguran dobitak (1), nego je nastavljala, pa je ponekad neku poziciju prerano zapamtila kao siguran poraz.
+
+**Ispravka:** početne granice su sada alfa = -1 i beta = 1.
+
+**Provjera:** poređenje s potpunom pretragom na slučajnim pozicijama. Prije ispravke bile su pogrešne 2 od 1267 riješenih pozicija, a poslije nijedna od 3731.
+
+Svi eksperimenti se pokreću ponovo. Ranija probna mjerenja u dnevniku rađena su prije ispravke. Ponovljena je provjera praga K na neparnim tablama i daje iste brojeve.
+
+**Upotreba AI alata:** grešku je napravio Claude, ja sam primjetio i upitao ga na napravljenu grešku, nakog čega je on se složio da jeste greška i uredno je ispravio.

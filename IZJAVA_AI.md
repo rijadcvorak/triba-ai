@@ -18,5 +18,6 @@ U projektu sam koristio alat Claude (Anthropic).
 ## Šta je promijenjeno ili odbačeno
 
 - **Prag K:** prvo je bio 1000. Povećan je na 2500, jer AI na malim neparnim tablama često nije nalazio dobitni prvi potez.
+- **Greška u pretrazi:** prva verzija alfa-beta pretrage imala je pogrešne početne granice. Greška je nađena u rezultatima eksperimenata i ispravljena, a eksperimenti su pokrenuti ponovo.
 - **Debljina linija:** na tabli 20x20 izgledalo mi je da se trouglovi dodiruju. Provjera je pokazala da su pravila ispravna, a linija predebela, pa je na gustim tablama stanjena.
 - **Druge mogućnosti:** lista nacrtanih i lista legalnih trouglova, procjena po parnosti i druge odbačene mogućnosti opisane su u dnevniku, s razlozima.

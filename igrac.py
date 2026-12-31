@@ -107,13 +107,14 @@ class AIIgrac:
 
     def najbolji_potez(self, legalni, dubina):
         """Negamax u korijenu: osim vrijednosti vraca i potez."""
-        alfa, najbolji = -2, None
-        for i in self.poredaj(legalni):
-            beta = 2
+        alfa, beta = -1, 1   # vrijednosti su uvijek izmedju -1 i 1
+        redoslijed = self.poredaj(legalni)
+        najbolji = redoslijed[0]
+        for i in redoslijed:
             v = -self.negamax(legalni & ~self.sudari[i], dubina - 1, -beta, -alfa)
             if v > alfa:
                 alfa, najbolji = v, i
-            if alfa == 1 and self.odsijecanje:
+            if alfa >= beta and self.odsijecanje:
                 break   # bolje od sigurnog dobitka ne postoji
         return alfa, najbolji
 
